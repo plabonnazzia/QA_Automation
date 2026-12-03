@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Accounts</h1>
+<table data-testid="accounts-table">
+  <tr><th>Account</th><th>Type</th><th>Balance</th><th>History</th></tr>
+  {% for a in accounts %}
+  <tr data-testid="account-row-{{ a['number'] }}">
+    <td>{{ a['number'] }}</td>
+    <td>{{ a['label'] }}</td>
+    <td data-testid="balance-{{ a['number'] }}">{{ a['balance_cents']|money }}</td>
+    <td><a href="{{ url_for('transactions', acc=a['number']) }}" data-testid="history-{{ a['number'] }}">View history</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Recent activity</h2>
+<table data-testid="recent-transactions">
+  <tr><th>Date</th><th>Description</th><th>Amount</th></tr>
+  {% for t in recent %}
+  <tr>
+    <td>{{ t['ts'][:10] }}</td>
+    <td>{{ t['description'] }}</td>
+    <td class="{{ t['direction'] }}">{{ '+' if t['direction'] == 'credit' else '−' }}{{ t['amount_cents']|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a class="btn" href="{{ url_for('transfer') }}" data-testid="go-transfer">Transfer funds</a></p>
+{% endblock %}

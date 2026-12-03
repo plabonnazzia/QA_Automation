@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}History {{ acc }} · NimbusBank{% endblock %}
+{% block content %}
+<h1>Transaction history — {{ acc }}</h1>
+<p class="muted" data-testid="txn-page-indicator">Page {{ page }} of {{ pages }} ({{ total }} transactions)</p>
+<table data-testid="txn-table">
+  <tr><th>Date</th><th>Description</th><th>Direction</th><th>Amount</th><th>Balance after</th></tr>
+  {% for t in rows %}
+  <tr data-testid="txn-row">
+    <td>{{ t['ts'][:10] }}</td>
+    <td>{{ t['description'] }}</td>
+    <td>{{ t['direction'] }}</td>
+    <td class="{{ t['direction'] }}">{{ '+' if t['direction'] == 'credit' else '−' }}{{ t['amount_cents']|money }}</td>
+    <td>{{ t['balance_after_cents']|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<div class="pager">
+  <a href="{{ url_for('transactions', acc=acc, page=page-1) }}" data-testid="txn-prev"
+     aria-disabled="{{ 'true' if page <= 1 else 'false' }}">← Previous</a>
+  <span class="muted">10 rows per page</span>
+  <a href="{{ url_for('transactions', acc=acc, page=page+1) }}" data-testid="txn-next"
+     aria-disabled="{{ 'true' if page >= pages else 'false' }}">Next →</a>
+</div>
+{% endblock %}

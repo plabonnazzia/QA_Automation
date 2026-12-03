@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login · BookHaven{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" style="max-width:360px">
+  <p><input name="email" placeholder="Email" data-testid="login-email" style="width:100%"></p>
+  <p><input name="password" type="password" placeholder="Password" data-testid="login-password" style="width:100%"></p>
+  <button class="btn" data-testid="login-submit">Log in</button>
+</form>
+<p class="muted">No account? <a href="{{ url_for('register') }}">Register</a></p>
+{% endblock %}

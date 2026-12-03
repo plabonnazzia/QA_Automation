@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login · NimbusBank{% endblock %}
+{% block content %}
+<h1>Log in to NimbusBank</h1>
+<form method="post" style="max-width:380px">
+  <p><input name="username" placeholder="Username" data-testid="login-username" style="width:100%"></p>
+  <p><input name="password" type="password" placeholder="Password" data-testid="login-password" style="width:100%"></p>
+  <button class="btn" data-testid="login-submit">Log in</button>
+</form>
+<p class="muted">Demo users: alice / bob / carol — passwords in app/server.py</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Transfer · NimbusBank{% endblock %}
+{% block content %}
+<h1>Transfer funds</h1>
+{% if error %}<div class="error-box" data-testid="transfer-error">{{ error }}</div>{% endif %}
+<form method="post" style="max-width:480px">
+  <p>
+    <label>From</label><br>
+    <select name="from" data-testid="transfer-from" style="width:100%">
+      {% for a in accounts %}<option value="{{ a['number'] }}" {{ 'selected' if form['from'] == a['number'] }}>{{ a['number'] }} — {{ a['label'] }} ({{ a['balance_cents']|money }})</option>{% endfor %}
+    </select>
+  </p>
+  <p>
+    <label>To</label><br>
+    <select name="to" data-testid="transfer-to" style="width:100%">
+      {% for a in accounts %}<option value="{{ a['number'] }}" {{ 'selected' if form['to'] == a['number'] }}>{{ a['number'] }} — {{ a['label'] }} ({{ a['balance_cents']|money }})</option>{% endfor %}
+    </select>
+  </p>
+  <p><label>Amount (e.g. 150.25)</label><br>
+     <input name="amount" value="{{ form['amount'] }}" data-testid="transfer-amount" inputmode="decimal" style="width:100%"></p>
+  <p><label>Memo (optional, ≤ 50 chars)</label><br>
+     <input name="memo" value="{{ form['memo'] }}" data-testid="transfer-memo" style="width:100%"></p>
+  <button class="btn" data-testid="transfer-submit">Transfer</button>
+  <a class="btn secondary" href="{{ url_for('accounts') }}">Cancel</a>
+</form>
+{% endblock %}

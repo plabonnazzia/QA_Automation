@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order #{{ order['id'] }} <span data-testid="order-confirmed">confirmed ✅</span></h1>
+<p class="muted">Placed {{ order['created_at'] }}</p>
+{% if items %}
+<table>
+  <tr><th>Title</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+  {% for i in items %}
+  <tr data-testid="order-item-{{ i['book_id'] }}">
+    <td>{{ i['title'] }}</td><td>{{ i['qty'] }}</td>
+    <td>{{ i['unit_price_cents']|money }}</td><td>{{ i['line_total_cents']|money }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="totals"><td colspan="3">Subtotal</td><td data-testid="order-subtotal">{{ order['subtotal_cents']|money }}</td></tr>
+  {% if order['discount_cents'] %}
+  <tr class="totals"><td colspan="3">Discount</td><td>−{{ order['discount_cents']|money }}</td></tr>
+  {% endif %}
+  <tr class="totals"><td colspan="3">Total</td><td data-testid="order-total">{{ order['total_cents']|money }}</td></tr>
+</table>
+{% else %}
+<p data-testid="order-no-items" class="muted">This order contains no items.</p>
+<table class="totals"><tr><td>Total</td><td data-testid="order-total">{{ order['total_cents']|money }}</td></tr></table>
+{% endif %}
+{% endblock %}

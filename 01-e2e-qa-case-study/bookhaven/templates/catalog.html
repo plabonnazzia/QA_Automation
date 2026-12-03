@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Catalog</h1>
+<form method="get" action="{{ url_for('catalog') }}" style="display:flex;gap:8px;margin-bottom:16px">
+  <input name="q" value="{{ q }}" placeholder="Search title or author" data-testid="search-input" style="width:280px">
+  <button class="btn secondary" data-testid="search-submit">Search</button>
+  {% if q %}<a class="btn secondary" href="{{ url_for('catalog') }}">Clear</a>{% endif %}
+</form>
+{% if q and not books %}
+<p data-testid="search-no-results">No books matched “{{ q }}”.</p>
+{% endif %}
+<table data-testid="catalog-table">
+  <tr><th>Title</th><th>Author</th><th>Price</th><th>Stock</th><th>Add</th></tr>
+  {% for b in books %}
+  <tr data-testid="catalog-book-{{ b['id'] }}">
+    <td>{{ b['title'] }}</td>
+    <td>{{ b['author'] }}</td>
+    <td data-testid="price-{{ b['id'] }}">{{ b['price_cents']|money }}</td>
+    <td>{{ b['stock'] }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cart_add') }}" style="display:flex;gap:6px">
+        <input type="hidden" name="book_id" value="{{ b['id'] }}">
+        <select name="qty" data-testid="add-qty-{{ b['id'] }}">
+          {% for n in [1,2,3,4,5] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+        <button class="btn" data-testid="add-{{ b['id'] }}">Add to cart</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

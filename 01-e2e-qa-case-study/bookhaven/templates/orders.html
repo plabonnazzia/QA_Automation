@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your orders</h1>
+{% if orders %}
+<table data-testid="orders-table">
+  <tr><th>Order</th><th>Placed</th><th>Total</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td><a href="{{ url_for('order_detail', order_id=o['id']) }}" data-testid="order-link-{{ o['id'] }}">Order #{{ o['id'] }}</a></td>
+    <td>{{ o['created_at'] }}</td>
+    <td>{{ o['total_cents']|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p data-testid="orders-empty" class="muted">No orders yet.</p>
+{% endif %}
+{% endblock %}

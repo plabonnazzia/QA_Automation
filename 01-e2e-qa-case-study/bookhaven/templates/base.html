@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BookHaven{% endblock %}</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1f2937}
+  header{background:#111827;color:#fff;padding:12px 24px;display:flex;gap:16px;align-items:center}
+  header a{color:#e5e7eb;text-decoration:none;font-size:14px}
+  header .brand{font-weight:700;font-size:18px;margin-right:12px}
+  header .count{background:#f59e0b;color:#111827;border-radius:10px;padding:0 8px;font-size:12px}
+  main{max-width:900px;margin:24px auto;padding:0 16px}
+  .flash{padding:10px 14px;border-radius:6px;margin-bottom:12px;background:#fef3c7;border:1px solid #f59e0b}
+  .flash.error{background:#fee2e2;border-color:#ef4444}
+  table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:12px}
+  th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;font-size:14px}
+  th{background:#f3f4f6}
+  .btn{padding:6px 12px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;cursor:pointer;font-size:14px;text-decoration:none}
+  .btn.secondary{background:#fff;color:#2563eb}
+  input,select{padding:6px;border:1px solid #d1d5db;border-radius:6px;font-size:14px}
+  .totals td{font-weight:600;background:#fafafa}
+  h1{font-size:24px} .muted{color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">📚 BookHaven</span>
+  <a href="{{ url_for('catalog') }}">Catalog</a>
+  <a href="{{ url_for('cart') }}">Cart <span class="count" data-testid="cart-count">{{ session.get('cart', {})|length }}</span></a>
+  <a href="{{ url_for('orders') }}">Orders</a>
+  <span style="flex:1"></span>
+  {% if session.get('user') %}
+    <span data-testid="nav-user">{{ session['name'] }}</span>
+    <a href="{{ url_for('logout') }}" data-testid="nav-logout">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}" data-testid="nav-login">Login</a>
+    <a href="{{ url_for('register') }}" data-testid="nav-register">Register</a>
+  {% endif %}
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}" data-testid="flash">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

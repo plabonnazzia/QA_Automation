@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-03T06:10:03+00:00",
+  "changed_files": [
+    "quote_engine.py",
+    "docs/spec.md",
+    "docs/prompt-library.md",
+    "samples/sample_changed_files.txt"
+  ],
+  "classification": [
+    {
+      "pattern": "quote_engine.py",
+      "risk": "high",
+      "suites": [
+        "tests/test_qp_engine.py"
+      ],
+      "why": "Core pricing logic changed -> run the FULL hardened unit suite; every rule in the engine is money-sensitive.",
+      "file": "quote_engine.py",
+      "matched_default": false
+    },
+    {
+      "pattern": "docs/spec.md",
+      "risk": "high",
+      "suites": [
+        "tests/test_qp_engine.py"
+      ],
+      "why": "The spec IS the contract. A spec change invalidates expectations -> re-run the suite and diff the failures.",
+      "file": "docs/spec.md",
+      "matched_default": false
+    },
+    {
+      "pattern": "docs/*",
+      "risk": "none",
+      "suites": [],
+      "why": "Prose-only docs have no runtime impact; no regression selection needed.",
+      "file": "docs/prompt-library.md",
+      "matched_default": false
+    },
+    {
+      "risk": "medium",
+      "suites": [
+        "tests/test_qp_engine.py"
+      ],
+      "why": "Unrecognized file: be conservative and run the full suite rather than guess impact.",
+      "file": "samples/sample_changed_files.txt",
+      "matched_default": true
+    }
+  ],
+  "selection": {
+    "max_risk": "high",
+    "selected_suites": [
+      "tests/test_qp_engine.py"
+    ],
+    "suggested_command": "python3 -m pytest tests/test_qp_engine.py -v"
+  }
+}

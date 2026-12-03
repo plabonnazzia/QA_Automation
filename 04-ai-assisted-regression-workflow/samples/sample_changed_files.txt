@@ -1,0 +1,4 @@
+quote_engine.py
+docs/spec.md
+docs/prompt-library.md
+samples/sample_changed_files.txt
